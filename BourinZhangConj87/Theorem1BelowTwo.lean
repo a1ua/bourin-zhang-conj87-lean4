@@ -10,6 +10,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 本文件证明：对任意维数 $n \ge 2$ 与任意 $0 < p < 2$，幂平均对称模的算子范数泛函
 $X \mapsto \bigl\||X|_{p,\mathrm{sym}}\bigr\|_\infty$ 在 $\mathbb{M}_n(\mathbb{C})$ 上不满足三角不等式。
 
+This file proves that for every $n \ge 2$ and every $0 < p < 2$, the operator-norm functional
+$X \mapsto \bigl\||X|_{p,\mathrm{sym}}\bigr\|_\infty$ fails the triangle inequality on $\mathbb{M}_n(\mathbb{C})$.
+
 ## 证明思路 / Proof Idea
 考虑 $2 \times 2$ 矩阵族 $M(d, b) = \begin{pmatrix} 1 & b \\ -b & d \end{pmatrix}$（$d \in (0,1],\, b > 0$）。
 由于 $M M^* = D (M^* M) D$（其中 $D = \operatorname{diag}(1,-1)$ 为酉对合矩阵），$|M|_{p,\mathrm{sym}}$ 恒为对角阵，
@@ -18,6 +21,13 @@ $X \mapsto \bigl\||X|_{p,\mathrm{sym}}\bigr\|_\infty$ 在 $\mathbb{M}_n(\mathbb{
 进一步计算得 $h_p(1) = \frac{1}{2}$、$h_p'(1) = 0$、$h_p''(1) = \frac{p-2}{4} < 0$，故对充分小的 $\varepsilon > 0$ 有
 $2 h_p(1-\varepsilon) > h_p(1) + h_p(1-2\varepsilon)$，进而对充分小的 $b > 0$，取
 $X = M(1, b) \oplus 0_{n-2}$、$Y = M(1-2\varepsilon, b) \oplus 0_{n-2}$ 即破坏三角不等式。
+
+Consider the $2 \times 2$ family $M(d, b) = \begin{pmatrix} 1 & b \\ -b & d \end{pmatrix}$ for $d \in (0, 1]$ and $b > 0$.
+Since $M M^* = D (M^* M) D$ with $D = \operatorname{diag}(1, -1)$, $|M|_{p,\mathrm{sym}}$ is diagonal and its
+operator norm equals $F_{p,d}(b^2)$ via quadratic Lagrange interpolation. Differentiating at $u = b^2 = 0$ yields
+$F_{p,d}(0) = 1$ and $F_{p,d}'(0) = h_p(d) := \frac{1}{1+d} - \frac{1-d^p}{p(1+d)^2}$, which satisfies
+$h_p(1) = \frac{1}{2}$, $h_p'(1) = 0$, and $h_p''(1) = \frac{p-2}{4} < 0$. Hence for small $\varepsilon > 0$ and
+small $b > 0$, $X = M(1, b) \oplus 0_{n-2}$ and $Y = M(1 - 2\varepsilon, b) \oplus 0_{n-2}$ violate subadditivity.
 -/
 
 open Matrix Complex Filter Topology

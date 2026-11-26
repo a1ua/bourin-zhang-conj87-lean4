@@ -1,6 +1,6 @@
 # Disproof and Sharp Characterization of Bourin–Zhang Conjecture 8.7 (Lean 4)
 
-**English** | **[中文说明 (README_zh.md)](README_zh.md)**
+**English** | **[中文说明 (README_zh.md)](README_zh.md)** | **[Complete Proof (EN)](docs/PROOF_EN.md)** | **[完整数学证明 (ZH)](docs/PROOF_ZH.md)**
 
 A complete, machine-verified **Lean 4** (+ Mathlib `v4.36.0`) formalization of **Theorem 1** and **Theorem 2**, which completely refute **Conjecture 8.7** and sharply advance **Problem 8.6** from:
 
@@ -51,7 +51,11 @@ In particular (**`BourinZhangConj87.corollary_trace_norm_failure`**), for $q = 1
 | [`BourinZhangConj87/Theorem1BelowTwo.lean`](BourinZhangConj87/Theorem1BelowTwo.lean) | Theorem 1, Case A ($0 < p < 2$): counterexample family $M(d, b) = \begin{pmatrix} 1 & b \\ -b & d \end{pmatrix}$ and second-order right-derivative analysis proving failure of the operator-norm triangle inequality. |
 | [`BourinZhangConj87/Theorem1AboveTwo.lean`](BourinZhangConj87/Theorem1AboveTwo.lean) | Theorem 1, Case B ($p > 2$): counterexample family $X = \begin{pmatrix} 0 & 1 \\ b & 0 \end{pmatrix}$ perturbed by $Y = \varepsilon R(\theta)$, proving the sharp asymptotic $S(p, 1-\delta)^2 = 1 + \frac{(p-1)(p-2)}{12}\delta^2 + o(\delta^2)$ as $\delta \to 0^+$. |
 | [`BourinZhangConj87/Theorem2Schatten.lean`](BourinZhangConj87/Theorem2Schatten.lean) | Theorem 2 ($p > 2q \ge 2$): rank-one counterexample pair $A = E_{11}$, $B(t) = t E_{12}$, exact spectral evaluation of $|A + B(t)|_{p,\mathrm{sym}}$, and non-asymptotic concavity bound $(1 + x)^{1/q} \ge 1 + \frac{x}{2q}$. |
-| [`BourinZhangConj87/Main.lean`](BourinZhangConj87/Main.lean) | Top-level theorems (`theorem_1_characterization`, `disproof_bourin_zhang_conjecture_8_7`, `theorem_2_schatten_failure`, `corollary_trace_norm_failure`). |
+| [`BourinZhangConj87/Main.lean`](BourinZhangConj87/Main.lean) | Bilingual top-level theorems (`theorem_1_characterization`, `disproof_bourin_zhang_conjecture_8_7`, `theorem_2_schatten_failure`, `corollary_trace_norm_failure`). |
+| [`BourinZhangConj87/En.lean`](BourinZhangConj87/En.lean) | Dedicated **English** Lean 4 interface (`BourinZhangConj87.En.*`) with English mathematical docstrings. |
+| [`BourinZhangConj87/Zh.lean`](BourinZhangConj87/Zh.lean) | Dedicated **Chinese** Lean 4 interface (`BourinZhangConj87.Zh.«定理1_精确刻画»`, `«反证_BourinZhang猜想8_7»`, `«定理2_Schatten范数失效»`, `«推论_迹范数失效»`). |
+| [`docs/PROOF_EN.md`](docs/PROOF_EN.md) | Complete standalone **English** mathematical proof of Theorem 1 & Theorem 2 with Lean lemma cross-references. |
+| [`docs/PROOF_ZH.md`](docs/PROOF_ZH.md) | Complete standalone **Chinese** mathematical proof of Theorem 1 & Theorem 2 with Lean lemma cross-references. |
 
 ---
 

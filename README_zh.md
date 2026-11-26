@@ -1,6 +1,6 @@
 # Bourin–Zhang 猜想 8.7 的完全反证与精确刻画（Lean 4 形式化证明）
 
-**[English (README.md)](README.md)** | **中文说明**
+**[English (README.md)](README.md)** | **中文说明** | **[完整数学证明 (ZH)](docs/PROOF_ZH.md)** | **[Complete Proof (EN)](docs/PROOF_EN.md)**
 
 本项目基于 **Lean 4**（`leanprover/lean4:v4.36.0`）与 **Mathlib4**，给出 **定理 1** 与 **定理 2** 的完整、自包含、零 `sorry` 机器验证形式化证明，彻底反证并精确刻画了以下论文中的 **Conjecture 8.7**（并对 **Problem 8.6** 给出直接推进）：
 
@@ -51,7 +51,11 @@ $$
 | [`BourinZhangConj87/Theorem1BelowTwo.lean`](BourinZhangConj87/Theorem1BelowTwo.lean) | 定理 1 情形 A（$0 < p < 2$）：构造反例族 $M(d, b) = \begin{pmatrix} 1 & b \\ -b & d \end{pmatrix}$，通过二阶右导数分析证明算子范数三角不等式对所有 $0 < p < 2$ 失效。 |
 | [`BourinZhangConj87/Theorem1AboveTwo.lean`](BourinZhangConj87/Theorem1AboveTwo.lean) | 定理 1 情形 B（$p > 2$）：取反对角矩阵 $X = \begin{pmatrix} 0 & 1 \\ b & 0 \end{pmatrix}$ 与旋转微扰 $Y = \varepsilon R(\theta)$，严格证明精确渐近式 $S(p, 1-\delta)^2 = 1 + \frac{(p-1)(p-2)}{12}\delta^2 + o(\delta^2)$（$\delta \to 0^+$），推出算子范数三角不等式对所有 $p > 2$ 失效。 |
 | [`BourinZhangConj87/Theorem2Schatten.lean`](BourinZhangConj87/Theorem2Schatten.lean) | 定理 2（$p > 2q \ge 2$）：构造秩一反例对 $A = E_{11}$、$B(t) = t E_{12}$，精确计算 $|A + B(t)|_{p,\mathrm{sym}}$ 的特征值并结合初等凹性下界 $(1 + x)^{1/q} \ge 1 + \frac{x}{2q}$ 证毕。 |
-| [`BourinZhangConj87/Main.lean`](BourinZhangConj87/Main.lean) | 顶层主定理汇总导出（`theorem_1_characterization`、`disproof_bourin_zhang_conjecture_8_7`、`theorem_2_schatten_failure`、`corollary_trace_norm_failure`）。 |
+| [`BourinZhangConj87/Main.lean`](BourinZhangConj87/Main.lean) | 中英双语顶层主定理汇总导出（`theorem_1_characterization`、`disproof_bourin_zhang_conjecture_8_7`、`theorem_2_schatten_failure`、`corollary_trace_norm_failure`）。 |
+| [`BourinZhangConj87/Zh.lean`](BourinZhangConj87/Zh.lean) | **中文专用** Lean 4 接口（`BourinZhangConj87.Zh.«定理1_精确刻画»`、`«反证_BourinZhang猜想8_7»`、`«定理2_Schatten范数失效»`、`«推论_迹范数失效»`）。 |
+| [`BourinZhangConj87/En.lean`](BourinZhangConj87/En.lean) | **英文专用** Lean 4 接口（`BourinZhangConj87.En.theorem1_characterization`、`disproof_conjecture_8_7`、`theorem2_schatten_failure`、`corollary_trace_norm_failure`）。 |
+| [`docs/PROOF_ZH.md`](docs/PROOF_ZH.md) | 定理 1 与定理 2 的完整独立**中文数学证明**（含与 Lean 4 引理的一一对应索引）。 |
+| [`docs/PROOF_EN.md`](docs/PROOF_EN.md) | 定理 1 与定理 2 的完整独立**英文数学证明**（含与 Lean 4 引理的一一对应索引）。 |
 
 ---
 

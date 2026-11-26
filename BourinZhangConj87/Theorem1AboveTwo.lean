@@ -9,6 +9,9 @@ import Mathlib.Analysis.Asymptotics.Defs
 本文件证明：对任意维数 $n \ge 2$ 与任意 $p > 2$，幂平均对称模的算子范数泛函
 $X \mapsto \bigl\||X|_{p,\mathrm{sym}}\bigr\|_\infty$ 在 $\mathbb{M}_n(\mathbb{C})$ 上不满足三角不等式。
 
+This file proves that for every $n \ge 2$ and every $p > 2$, the operator-norm functional
+$X \mapsto \bigl\||X|_{p,\mathrm{sym}}\bigr\|_\infty$ fails the triangle inequality on $\mathbb{M}_n(\mathbb{C})$.
+
 ## 证明思路 / Proof Idea
 取反对角矩阵 $X = \begin{pmatrix} 0 & 1 \\ b & 0 \end{pmatrix}$（$b \in (0, 1)$）与微小旋转矩阵
 $Y = \varepsilon R(\theta) = \varepsilon \begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix}$。
@@ -18,6 +21,14 @@ $Y = \varepsilon R(\theta) = \varepsilon \begin{pmatrix} \cos\theta & \sin\theta
 $$S(p, 1 - \delta)^2 = 1 + \frac{(p-1)(p-2)}{12}\delta^2 + o(\delta^2) \qquad (\delta \to 0^+).$$
 对一切 $p > 2$，$\frac{(p-1)(p-2)}{12} > 0$，故取充分小的 $\delta > 0$（使 $S(p, 1-\delta) > 1$）与充分小的
 $\varepsilon > 0$，即得 $\bigl\||X + Y|_{p,\mathrm{sym}}\bigr\|_\infty > \bigl\||X|_{p,\mathrm{sym}}\bigr\|_\infty + \bigl\||Y|_{p,\mathrm{sym}}\bigr\|_\infty$。
+
+Take the anti-diagonal matrix $X = \begin{pmatrix} 0 & 1 \\ b & 0 \end{pmatrix}$ ($b \in (0, 1)$) perturbed by
+a small rotation $Y = \varepsilon R(\theta)$. Because $Z(\varepsilon) = X + Y$ has equal diagonal entries,
+$Z Z^* = J (Z^* Z) J$ with $J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, allowing an exact formula
+for $\bigl\||Z(\varepsilon)|_{p,\mathrm{sym}}\bigr\|_\infty$ via quadratic Lagrange interpolation and Hadamard
+diagonalization (`l2_opNorm_psdRpow_symm2`). Optimizing the right derivative at $\varepsilon = 0^+$ over $\theta$
+yields the sharp asymptotic $S(p, 1-\delta)^2 = 1 + \frac{(p-1)(p-2)}{12}\delta^2 + o(\delta^2)$ ($\delta \to 0^+$),
+which strictly exceeds $1$ for all $p > 2$ and small $\delta > 0$, breaking subadditivity for small $\varepsilon > 0$.
 -/
 
 open Matrix Complex Filter Topology

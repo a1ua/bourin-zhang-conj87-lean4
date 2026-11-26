@@ -8,20 +8,26 @@ import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 本文件对任意维数 $n$ 与 $\mathbb{M}_n(\mathbb{C})$ 上**任意对称（双边酉不变）范数** $N$，
 给出自包含的严格证明：泛函 $X \mapsto N(|X|_{2,\mathrm{sym}})$ 是 $\mathbb{M}_n(\mathbb{C})$ 上的弱酉不变范数。
 
-## 证明核心（极分解 + Russo–Dye 收缩分解）
-1. 构造实线性映射 $\Phi(X) := \frac{1}{\sqrt{2}}\binom{X}{X^*} \in \mathbb{M}_{(n+n) \times n}(\mathbb{C})$，满足
-   $\Phi(X)^* \Phi(X) = \frac{X^* X + X X^*}{2} = |X|_{2,\mathrm{sym}}^2$。
-2. 对 $\Phi(X+Y)$ 作等距极分解得 $W \in \mathbb{M}_{(n+n) \times n}(\mathbb{C})$（$W^* W = I_n$），使
-   $\Phi(X+Y) = W |X+Y|_{2,\mathrm{sym}}$，故
-   $$|X+Y|_{2,\mathrm{sym}} = W^* \Phi(X) + W^* \Phi(Y).$$
-3. 对任意 $Z \in \mathbb{M}_n(\mathbb{C})$，构造压缩矩阵 $K \in \mathbb{M}_n(\mathbb{C})$（$\|K\|_\infty \le 1$）使
-   $W^* \Phi(Z) = K |Z|_{2,\mathrm{sym}}$。
+This file provides a self-contained proof that for any dimension $n$ and **every** symmetric
+(unitarily invariant) norm $N$ on $\mathbb{M}_n(\mathbb{C})$, the functional
+$X \mapsto N(|X|_{2,\mathrm{sym}})$ is a weakly unitarily invariant norm.
+
+## 证明核心 / Proof Outline (Polar Factorization + Russo–Dye Decomposition)
+1. 构造实线性堆叠映射 / Define the $\mathbb{R}$-linear stacking map
+   $\Phi(X) := \frac{1}{\sqrt{2}}\binom{X}{X^*} \in \mathbb{M}_{(n+n) \times n}(\mathbb{C})$,
+   satisfying $\Phi(X)^* \Phi(X) = \frac{X^* X + X X^*}{2} = |X|_{2,\mathrm{sym}}^2$.
+2. 对 $\Phi(X+Y)$ 作等距极分解 / Take an isometric polar factorization
+   $\Phi(X+Y) = W |X+Y|_{2,\mathrm{sym}}$ with $W^* W = I_n$, giving
+   $|X+Y|_{2,\mathrm{sym}} = W^* \Phi(X) + W^* \Phi(Y)$.
+3. 对任意 $Z \in \mathbb{M}_n(\mathbb{C})$ 构造压缩矩阵 $K$（$\|K\|_\infty \le 1$）/ Construct a contraction $K$
+   with $\|K\|_\infty \le 1$ such that $W^* \Phi(Z) = K |Z|_{2,\mathrm{sym}}$.
 4. （Russo–Dye / Fan–Hoffman 分解）任意压缩矩阵 $K$ 可表为两个酉矩阵的中点
-   $K = \frac{1}{2}(U_1 + U_2)$（由极分解 $K = U P$ 与 $U_{1,2} = U(P \pm i\sqrt{I - P^2})$）。
+   / Every contraction $K$ is the midpoint of two unitaries $K = \frac{1}{2}(U_1 + U_2)$
+   via $K = U P$ and $U_{1,2} = U(P \pm i\sqrt{I - P^2})$.
 5. 结合 $N$ 的三角不等式与左酉不变性即得
-   $$N(W^* \Phi(Z)) = N\left(\tfrac{1}{2}U_1|Z|_{2,\mathrm{sym}} + \tfrac{1}{2}U_2|Z|_{2,\mathrm{sym}}\right)
-     \le N(|Z|_{2,\mathrm{sym}}),$$
-   从而 $N(|X+Y|_{2,\mathrm{sym}}) \le N(|X|_{2,\mathrm{sym}}) + N(|Y|_{2,\mathrm{sym}})$。
+   / By subadditivity and left unitary invariance of $N$,
+   $N(W^* \Phi(Z)) = N(\frac{1}{2}U_1|Z|_{2,\mathrm{sym}} + \frac{1}{2}U_2|Z|_{2,\mathrm{sym}}) \le N(|Z|_{2,\mathrm{sym}})$,
+   yielding $N(|X+Y|_{2,\mathrm{sym}}) \le N(|X|_{2,\mathrm{sym}}) + N(|Y|_{2,\mathrm{sym}})$.
 -/
 
 open Matrix Complex
