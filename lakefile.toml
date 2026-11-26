@@ -1,0 +1,17 @@
+name = "bourin_zhang_conj87"
+version = "0.1.0"
+keywords = ["math", "matrix-analysis", "operator-theory", "lean4"]
+defaultTargets = ["BourinZhangConj87"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "BourinZhangConj87"
